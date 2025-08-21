@@ -1,0 +1,65 @@
+package org.kleberson.bibliotecav2.model;
+
+public class Livro {
+    private String titulo;
+    private String autor;
+    private String isbn;
+    private String edicao;
+    private int quantidadeEmprestimos = 0;
+
+    public Livro(String titulo, String autor, String isbn, String edicao) {
+        this.titulo = titulo;
+        this.autor = autor;
+        this.isbn = isbn;
+        this.edicao = edicao;
+    }
+
+    public String getTitulo() {
+        return titulo;
+    }
+
+    public void setTitulo(String titulo) {
+        this.titulo = titulo;
+    }
+
+    public String getAutor() {
+        return autor;
+    }
+
+    public void setAutor(String autor) {
+        this.autor = autor;
+    }
+
+    public String getIsbn() {
+        return isbn;
+    }
+
+    public void setIsbn(String isbn) {
+        this.isbn = isbn;
+    }
+
+    public String getEdicao() {
+        return edicao;
+    }
+
+    public void setEdicao(String edicao) {
+        this.edicao = edicao;
+    }
+
+    public int getQuantidadeEmprestimos() {
+        return quantidadeEmprestimos;
+    }
+
+    public void setQuantidadeEmprestimos(int quantidadeEmprestimos) {
+        this.quantidadeEmprestimos = quantidadeEmprestimos;
+    }
+
+    @Override
+    public String toString() {
+        return "titulo: " + titulo + ' ' +
+                ", autor: " + autor + ' ' +
+                ", isbn: " + isbn + ' ' +
+                ", edicao: " + edicao + ' ' +
+                ", quantidadeEmprestimos: " + quantidadeEmprestimos;
+    }
+}

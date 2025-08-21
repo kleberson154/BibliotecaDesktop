@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<?import javafx.scene.control.Button?>
+<?import org.kordamp.bootstrapfx.scene.layout.Panel?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TextField?>
+<?import com.sun.javafx.scene.control.IntegerField?>
+<?import javafx.scene.control.ListView?>
+<VBox alignment="TOP_CENTER" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.kleberson.bibliotecav2.controller.BibliotecaController"
+      style="-fx-pref-width: 800px; -fx-pref-height: 900px;">
+
+    <Panel text="Biblioteca" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-background-color: #2196F3; -fx-alignment: top-center; -fx-pref-width: 100%; -fx-text-fill: #f00; -fx-padding: 10px;" />
+    <TabPane style="-fx-pref-width: 100%;">
+        <Tab text="Cadastrar" closable="false">
+            <VBox alignment="BASELINE_LEFT" spacing="10" style="-fx-padding: 20;">
+                <Label text="Cadastro de livro"/>
+                <Label text="Título:"/>
+                <TextField fx:id="tituloField" promptText="Digite o título do livro" />
+                <Label text="Autor:"/>
+                <TextField fx:id="autorField" promptText="Digite o autor do livro"/>
+                <Label text="ISBN:"/>
+                <TextField fx:id="isbnField" promptText="Digite o isbn ex:(999-9-99-999999-9)"/>
+                <Label text="Edição:"/>
+                <TextField fx:id="edicaoField" promptText="Digite a edição do livro"/>
+                <VBox alignment="CENTER">
+                    <Button text="Cadastrar" onAction="#onCadastrarLivro"/>
+                </VBox>
+                <Label fx:id="resultadoCadastro"/>
+            </VBox>
+        </Tab>
+        <Tab text="Emprestimo" closable="false">
+            <VBox alignment="BASELINE_LEFT" spacing="10" style="-fx-padding: 20;" >
+                <Label text="Emprestimo de livro"/>
+                <Label text="Indice do Livro:"/>
+                <TextField fx:id="indiceField" promptText="Digite o índice do livro"/>
+                <Label text="Nome do usuario:"/>
+                <TextField fx:id="usuarioField" promptText="Digite o nome do usuário"/>
+                <Label text="Tipo de usuário:"/>
+                <TextField fx:id="tipoUsuarioField" promptText="Digite o tipo de usuário (Aluno ou Professor)"/>
+                <VBox alignment="CENTER">
+                    <Button text="Emprestar" onAction="#onEmprestarLivro"/>
+                </VBox>
+                <Label fx:id="resultadoEmprestimo"/>
+            </VBox>
+        </Tab>
+        <Tab text="Devolução" closable="false">
+            <VBox alignment="BASELINE_LEFT" spacing="10" style="-fx-padding: 20;" >
+                <Label text="Devolucao de livro"/>
+                <Label text="Indice do Livro:"/>
+                <TextField fx:id="indiceDevolucaoField" promptText="Digite o índice do livro"/>
+                <Label text="Nome do usuario:"/>
+                <TextField fx:id="usuarioDevolucaoField" promptText="Digite o nome do usuário"/>
+                <VBox alignment="CENTER">
+                    <Button text="Devolver" onAction="#onDevolverLivro"/>
+                </VBox>
+                <Label fx:id="resultadoDevolucao"/>
+            </VBox>
+        </Tab>
+        <Tab text="Relatorio" closable="false">
+            <VBox alignment="BASELINE_LEFT" spacing="10" style="-fx-padding: 20;">
+                <Label text="Relatório de livros"/>
+                <VBox alignment="BASELINE_LEFT">
+                    <Button text="Gerar Relatorio" onAction="#onGerarRelatorio"/>
+                </VBox>
+                <Label fx:id="tituloRelatorio"/>
+                <VBox style="-fx-pref-width: 100%; -fx-pref-height: 300px;">
+                    <ListView fx:id="livrosListView" style="-fx-pref-width: 400px; -fx-pref-height: 300px;"/>
+                </VBox>
+
+            </VBox>
+        </Tab>
+    </TabPane>
+</VBox>
