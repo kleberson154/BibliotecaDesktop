@@ -3,19 +3,19 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.VBox?>
-
 <?import javafx.scene.control.Button?>
 <?import org.kordamp.bootstrapfx.scene.layout.Panel?>
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TextField?>
-<?import com.sun.javafx.scene.control.IntegerField?>
 <?import javafx.scene.control.ListView?>
+
 <VBox alignment="TOP_CENTER" xmlns:fx="http://javafx.com/fxml"
       fx:controller="org.kleberson.bibliotecav2.controller.BibliotecaController"
       style="-fx-pref-width: 800px; -fx-pref-height: 900px;">
 
     <Panel text="Biblioteca" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-background-color: #2196F3; -fx-alignment: top-center; -fx-pref-width: 100%; -fx-text-fill: #f00; -fx-padding: 10px;" />
+    <ListView fx:id="livrosListView" prefHeight="200.0"/>
     <TabPane style="-fx-pref-width: 100%;">
         <Tab text="Cadastrar" closable="false">
             <VBox alignment="BASELINE_LEFT" spacing="10" style="-fx-padding: 20;">
@@ -43,8 +43,9 @@
                 <TextField fx:id="usuarioField" promptText="Digite o nome do usuário"/>
                 <Label text="Tipo de usuário:"/>
                 <TextField fx:id="tipoUsuarioField" promptText="Digite o tipo de usuário (Aluno ou Professor)"/>
-                <VBox alignment="CENTER">
+                <VBox alignment="CENTER" spacing="10">
                     <Button text="Emprestar" onAction="#onEmprestarLivro"/>
+                    <Button text="Listar Livros" onAction="#onListarLivros"/>
                 </VBox>
                 <Label fx:id="resultadoEmprestimo"/>
             </VBox>
@@ -63,16 +64,12 @@
             </VBox>
         </Tab>
         <Tab text="Relatorio" closable="false">
-            <VBox alignment="BASELINE_LEFT" spacing="10" style="-fx-padding: 20;">
+            <VBox alignment="BASELINE_LEFT" spacing="10" style="-fx-padding: 20;" prefHeight="400.0">
                 <Label text="Relatório de livros"/>
                 <VBox alignment="BASELINE_LEFT">
                     <Button text="Gerar Relatorio" onAction="#onGerarRelatorio"/>
                 </VBox>
                 <Label fx:id="tituloRelatorio"/>
-                <VBox style="-fx-pref-width: 100%; -fx-pref-height: 300px;">
-                    <ListView fx:id="livrosListView" style="-fx-pref-width: 400px; -fx-pref-height: 300px;"/>
-                </VBox>
-
             </VBox>
         </Tab>
     </TabPane>

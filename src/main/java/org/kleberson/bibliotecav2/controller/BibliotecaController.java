@@ -1,23 +1,27 @@
 package org.kleberson.bibliotecav2.controller;
 
 import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import org.kleberson.bibliotecav2.model.Emprestimo;
 import org.kleberson.bibliotecav2.model.Livro;
 
+
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 public class BibliotecaController {
-
-    public ListView<String> livrosListView;
+    @FXML
+    private ListView<Livro> livrosListView;
     private ArrayList<Livro> livros = new ArrayList<>();
     private ArrayList<Emprestimo> emprestimos = new ArrayList<>();
     public static double valorMulta = 2.0;
-    private static SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
+    private static final SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
 
     public void setLivros(ArrayList<Livro> livros) {
         this.livros = livros;
@@ -25,6 +29,29 @@ public class BibliotecaController {
 
     public void setEmprestimos(ArrayList<Emprestimo> emprestimos) {
         this.emprestimos = emprestimos;
+    }
+
+    public void carregarLivros(List<Livro> livros) {
+        livrosListView.getItems().addAll(livros);
+        livrosListView.setCellFactory(param -> new ListCell<>() {
+            @Override
+            protected void updateItem(Livro livro, boolean empty) {
+                super.updateItem(livro, empty);
+                if (empty || livro == null) {
+                    setText(null);
+                } else {
+                    setText("Título: " + livro.getTitulo() +
+                            ", Autor: " + livro.getAutor() +
+                            ", ISBN: " + livro.getIsbn() +
+                            ", Edição: " + livro.getEdicao());
+                }
+            }
+        });
+    }
+
+    public void listarLivros() {
+        livrosListView.getItems().clear();
+        carregarLivros(livros);
     }
 
     // --------- INICIO - cadastro de livros ------------
@@ -36,6 +63,7 @@ public class BibliotecaController {
 
     public void onCadastrarLivro(ActionEvent actionEvent) {
         cadastrarLivro(livros);
+        listarLivros();
     }
 
     public boolean verificarIbsn(ArrayList<Livro> livros) {
@@ -75,6 +103,10 @@ public class BibliotecaController {
 
     public void onEmprestarLivro(ActionEvent actionEvent) {
         emprestarLivro(livros, emprestimos);
+    }
+
+    public void onListarLivros(ActionEvent actionEvent) {
+        listarLivros();
     }
 
     public void emprestarLivro(ArrayList<Livro> livros, ArrayList<Emprestimo> emprestimos) {
@@ -152,19 +184,19 @@ public class BibliotecaController {
     }
 
     public void verificarDataDevolucao(Emprestimo emprestimoEncontrado) {
+        Date dataEmprestimo;
+        try {
+            dataEmprestimo = dateFormat.parse(emprestimoEncontrado.getDataEmprestimo());
+        } catch (Exception e) {
+            System.out.println("Erro ao converter data de empréstimo.\n");
+            return;
+        }
+
+        Date dataAtual = new Date();
+        long diferencaDias = (dataAtual.getTime() - dataEmprestimo.getTime()) / (1000 * 60 * 60 * 24);
+
         if (emprestimoEncontrado.getTipoPessoa().equalsIgnoreCase("ALUNO")) {
             if (emprestimoEncontrado.getDataEmprestimo() != null) {
-                Date dataEmprestimo = null;
-                try {
-                    dataEmprestimo = dateFormat.parse(emprestimoEncontrado.getDataEmprestimo());
-                } catch (Exception e) {
-                    System.out.println("Erro ao converter data de empréstimo.\n");
-                    return;
-                }
-
-                Date dataAtual = new Date();
-                long diferencaDias = (dataAtual.getTime() - dataEmprestimo.getTime()) / (1000 * 60 * 60 * 24);
-
                 if (diferencaDias > 7) {
                     double multa = (diferencaDias - 7) * valorMulta;
                     resultadoDevolucao.setText("Livro devolvido com multa de: R$ " + multa);
@@ -174,17 +206,6 @@ public class BibliotecaController {
             }
         } else {
             if (emprestimoEncontrado.getDataEmprestimo() != null) {
-                Date dataEmprestimo = null;
-                try {
-                    dataEmprestimo = dateFormat.parse(emprestimoEncontrado.getDataEmprestimo());
-                } catch (Exception e) {
-                    System.out.println("Erro ao converter data de empréstimo.\n");
-                    return;
-                }
-
-                Date dataAtual = new Date();
-                long diferencaDias = (dataAtual.getTime() - dataEmprestimo.getTime()) / (1000 * 60 * 60 * 24);
-
                 if (diferencaDias > 15) {
                     double multa = (diferencaDias - 15) * valorMulta;
                     resultadoDevolucao.setText("Livro devolvido com multa de: R$ " + multa);
@@ -200,11 +221,13 @@ public class BibliotecaController {
     public Label tituloRelatorio;
 
     public void onGerarRelatorio(ActionEvent actionEvent) {
+        livrosListView.getItems().clear();
         relatorioEmprestimos(livros);
     }
 
     public void relatorioEmprestimos( ArrayList<Livro> livros) {
         int maiorQuantidadeDeEmprestimos = 0;
+        ArrayList<Livro> livrosMaisEmprestados = new ArrayList<>();
         if (livros.isEmpty()) {
             tituloRelatorio.setText("Nenhum livro cadastrado.");
             return;
@@ -219,10 +242,25 @@ public class BibliotecaController {
         System.out.println("\nRelatório de livros mais emprestados:\n");
         for(Livro livro : livros) {
             if(livro.getQuantidadeEmprestimos() == maiorQuantidadeDeEmprestimos) {
-                livrosListView.getItems().add(livro.toString());
-                System.out.println("Livro: " + livro.getTitulo() + " | Autor: " + livro.getAutor() + " | ISBN: " + livro.getIsbn() + " | Edição: " + livro.getEdicao() + " | Quantidade de Empréstimos: " + livro.getQuantidadeEmprestimos());
+                livrosMaisEmprestados.add(livro);
             }
         }
+        livrosListView.getItems().addAll(livrosMaisEmprestados);
+        livrosListView.setCellFactory(param -> new ListCell<>() {
+            @Override
+            protected void updateItem(Livro livro, boolean empty) {
+                super.updateItem(livro, empty);
+                if (empty || livro == null) {
+                    setText(null);
+                } else {
+                    setText("Título: " + livro.getTitulo() +
+                            ", Autor: " + livro.getAutor() +
+                            ", ISBN: " + livro.getIsbn() +
+                            ", Edição: " + livro.getEdicao()+
+                            ", Quantidade de Empréstimos: " + livro.getQuantidadeEmprestimos());
+                }
+            }
+        });
         System.out.println();
     }
     // --------- FIM - relatorio ------------
